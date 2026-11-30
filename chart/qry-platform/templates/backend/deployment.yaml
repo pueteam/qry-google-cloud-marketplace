@@ -15,6 +15,7 @@ spec:
     metadata:
       labels:
         {{- include "qry.backend.selectorLabels" . | nindent 8 }}
+        {{- include "qry.partnerPodLabel" . | nindent 8 }}
         {{- with $.Values.podLabels }}{{- toYaml . | nindent 8 }}{{- end }}
         {{- if $.Values.networkPolicies.enabled }}
         qry.ixen.ai/trusted: "true"
@@ -72,6 +73,7 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: metadata.namespace
+        {{- include "qry.partnerLabelEnv" . | nindent 8 }}
         {{- $g := .Values.googleMarketplace }}
         {{- if and $g.enabled $g.reportingSecret $g.billing.serviceName }}
         # The Google Cloud Marketplace entitlement this installation bills to:

@@ -19,6 +19,7 @@ spec:
     metadata:
       labels:
         app: enable-pgvector
+        {{- include "qry.partnerPodLabel" . | nindent 8 }}
         {{- if .Values.networkPolicies.enabled }}
         # The PostgreSQL policy admits only trusted pods (measured: without
         # this the job waited for a server it could not reach).

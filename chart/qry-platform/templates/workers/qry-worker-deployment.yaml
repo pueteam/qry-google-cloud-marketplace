@@ -15,6 +15,7 @@ spec:
     metadata:
       labels:
         {{- include "qry.qryWorker.selectorLabels" . | nindent 8 }}
+        {{- include "qry.partnerPodLabel" . | nindent 8 }}
         {{- with $.Values.podLabels }}{{- toYaml . | nindent 8 }}{{- end }}
         {{- if $.Values.networkPolicies.enabled }}
         qry.ixen.ai/trusted: "true"
@@ -57,6 +58,7 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: metadata.namespace
+        {{- include "qry.partnerLabelEnv" . | nindent 8 }}
         # Credentials (GCP, License) loaded from database by RuntimeConfigProvider
         envFrom:
         - secretRef:

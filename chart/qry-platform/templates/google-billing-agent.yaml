@@ -79,6 +79,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/instance: {{ .Release.Name }}
+        {{- include "qry.partnerPodLabel" . | nindent 8 }}
         app.kubernetes.io/component: billing-agent
         # The reporter reads PostgreSQL, which admits Qry's own pods.
         qry.ixen.ai/trusted: "true"

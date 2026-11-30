@@ -6,7 +6,7 @@ image:
   registry: europe-southwest1-docker.pkg.dev
   project: pue-madrid
   repository: puedata
-  tag: v0.220.2
+  tag: v0.221.0
   pullPolicy: IfNotPresent
 imagePullSecret:
   create: false
@@ -300,6 +300,7 @@ googleMarketplace:
   partnerId: ''
   productId: ''
   partnerName: IXEN
+  consumptionLabel: isol_plb32_0014m00001h36jgqai_d3hpdxox6bx6bgg3wwrxi26l5ubvqsmw
   reportingSecret: ''
   billing:
     serviceName: qry.endpoints.ixen-qry-public.cloud.goog

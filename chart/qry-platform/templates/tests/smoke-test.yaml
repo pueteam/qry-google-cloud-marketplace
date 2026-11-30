@@ -11,6 +11,7 @@ metadata:
   namespace: {{ include "qry.namespace" . }}
   labels:
     {{- include "qry.labels" . | nindent 4 }}
+    {{- include "qry.partnerPodLabel" . | nindent 4 }}
     app.kubernetes.io/component: smoke-test
   annotations:
     helm.sh/hook: test

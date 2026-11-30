@@ -19,6 +19,7 @@ spec:
     metadata:
       labels:
         {{- include "qry.celeryBeat.selectorLabels" . | nindent 8 }}
+        {{- include "qry.partnerPodLabel" . | nindent 8 }}
         {{- with $.Values.podLabels }}{{- toYaml . | nindent 8 }}{{- end }}
         {{- if $.Values.networkPolicies.enabled }}
         qry.ixen.ai/trusted: "true"

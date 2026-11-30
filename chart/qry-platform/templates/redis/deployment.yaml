@@ -16,6 +16,7 @@ spec:
     metadata:
       labels:
         {{- include "qry.redis.selectorLabels" . | nindent 8 }}
+        {{- include "qry.partnerPodLabel" . | nindent 8 }}
         {{- with $.Values.podLabels }}{{- toYaml . | nindent 8 }}{{- end }}
       annotations:
         # A changed secret replaces the pods: they read it only when they start.

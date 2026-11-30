@@ -49,6 +49,31 @@ app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{/*
 Selector labels
 */}}
+{{/*
+Google Cloud Marketplace consumption tracking label, on every pod template
+(googleMarketplace.consumptionLabel, the Producer Portal's "Consumption
+tracking label"). Empty outside a Marketplace installation.
+*/}}
+{{- define "qry.partnerPodLabel" -}}
+{{- if and .Values.googleMarketplace.enabled .Values.googleMarketplace.consumptionLabel }}
+goog-partner-solution: {{ .Values.googleMarketplace.consumptionLabel | quote }}
+{{- end }}
+{{- end }}
+
+{{/*
+The same label passed to the backend processes that create pods at run time
+(Python sandboxes, notebook runtimes, training jobs): read from the pod's own
+label through the Downward API, so there is no second place to set it.
+*/}}
+{{- define "qry.partnerLabelEnv" -}}
+{{- if and .Values.googleMarketplace.enabled .Values.googleMarketplace.consumptionLabel }}
+- name: QRY_PARTNER_SOLUTION_LABEL
+  valueFrom:
+    fieldRef:
+      fieldPath: metadata.labels['goog-partner-solution']
+{{- end }}
+{{- end }}
+
 {{- define "qry.selectorLabels" -}}
 app.kubernetes.io/name: {{ include "qry.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
