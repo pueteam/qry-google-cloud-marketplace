@@ -39,7 +39,19 @@ Common labels
 */}}
 {{- define "qry.labels" -}}
 helm.sh/chart: {{ include "qry.chart" . }}
+{{- if .Values.googleMarketplace.enabled }}
+{{- /*
+The Marketplace console creates the Application before the deployer runs,
+selecting app.kubernetes.io/name=<instance name>; resources labelled
+qry-platform matched nothing and its Components list came out empty
+(0.221.2 on qry-mkt-std). Object metadata only: pod templates and selectors
+use the per-component selector labels, which this does not touch.
+*/}}
+app.kubernetes.io/name: {{ .Release.Name }}
+app.kubernetes.io/instance: {{ .Release.Name }}
+{{- else }}
 {{ include "qry.selectorLabels" . }}
+{{- end }}
 {{- if .Chart.AppVersion }}
 app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 {{- end }}
