@@ -6,7 +6,7 @@ image:
   registry: europe-southwest1-docker.pkg.dev
   project: pue-madrid
   repository: puedata
-  tag: v0.225.2
+  tag: v0.225.3
   pullPolicy: IfNotPresent
 imagePullSecret:
   create: false
@@ -212,7 +212,7 @@ celeryBeat:
       memory: 128Mi
     limits:
       cpu: 200m
-      memory: 256Mi
+      memory: 512Mi
 qryWorker:
   enabled: true
   replicaCount: 2
