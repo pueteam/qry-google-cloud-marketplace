@@ -6,7 +6,7 @@ image:
   registry: europe-southwest1-docker.pkg.dev
   project: pue-madrid
   repository: puedata
-  tag: v0.225.3
+  tag: v0.225.4
   pullPolicy: IfNotPresent
 imagePullSecret:
   create: false
@@ -308,4 +308,4 @@ googleMarketplace:
     metric: instance_time
     intervalSeconds: 60
     port: 4567
-    image: gcr.io/cloud-marketplace-tools/metering/ubbagent:0.2.22
+    image: gcr.io/cloud-marketplace-tools/metering/ubbagent:0.2.24
